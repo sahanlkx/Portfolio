@@ -1,0 +1,675 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sahan Lakstha | Professional Portfolio</title>
+  <meta name="description" content="The professional portfolio for Sahan Lakstha." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+        --bg: #101118; --surface: #1B1D28; --surface-2: #2c3142; --primary: #3b82f6; 
+        --text: #e2e8f0; --text-muted: #94a3b8; --border: #2c3142;
+        --ease-out-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+        --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0); background-size: 20px 20px; }
+    .container { width: min(1100px, 90%); margin-inline: auto; }
+    a { color: var(--primary); text-decoration: none; transition: color 0.3s ease; }
+    a:hover { color: #60a5fa; }
+    .header { padding: 1.5rem 0; position: sticky; top: 0; z-index: 10; background: rgba(16, 17, 24, 0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { font-weight: 700; font-size: 1.25rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.5rem; } /* Keep gap */
+    .nav-links a { color: var(--text-muted); transition: color 0.3s var(--ease-out-back); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { min-height: 80vh; display: grid; grid-template-columns: 2fr 1fr; align-items: center; gap: 3rem; padding: 4rem 0; }
+    .hero-content { padding-bottom: 2rem; }
+    .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 1rem; }
+    .hero-content h1 .highlight { color: var(--primary); }
+    .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem; min-height: 30px; }
+    .hero-image { width: 280px; height: 280px; border-radius: 50%; background: var(--surface); border: 4px solid var(--border); display: grid; place-items: center; justify-self: center; font-weight: 600; color: var(--text-muted); background-size: cover; background-position: center; box-shadow: 0 0 80px -20px var(--primary); }
+    .social-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .social-links a { color: var(--text-muted); transition: transform 0.3s var(--ease-out-back), color 0.3s var(--ease-out-back); }
+    .social-links a:hover { color: var(--primary); transform: translateY(-3px); }
+    .social-links svg { width: 28px; height: 28px; }
+    section { padding: 6rem 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(2rem, 5vw, 2.8rem); text-align: center; margin-bottom: 4rem; }
+    
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-bio p { margin-bottom: 1rem; color: var(--text-muted); max-width: 65ch; }
+    .about-skills h3 { margin-bottom: 1.5rem; font-size: 1.5rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .skill-chip { background: var(--surface); padding: 0.75rem 1.25rem; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem; font-weight: 600; transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s var(--ease-out-back); }
+    .skill-chip:hover { transform: translateY(-3px); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    
+    .education-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    .education-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start; }
+    .education-logo { width: 64px; height: 64px; border-radius: 8px; background: var(--surface-2); flex-shrink: 0; background-size: contain; background-position: center; background-repeat: no-repeat; display: grid; place-items: center; color: var(--text-muted); font-size: 1.5rem; }
+    .education-content { flex-grow: 1; }
+    .education-content h3 { font-size: 1.25rem; color: var(--primary); margin: 0 0 0.25rem; }
+    .education-content .institution { font-weight: 600; font-size: 1.1rem; color: var(--text); margin-bottom: 0.25rem; }
+    .education-content .date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .education-content p { color: var(--text-muted); font-size: 0.95rem; margin: 0; }
+
+    .qualifications-grid {
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 1.5rem; 
+        max-width: 700px; 
+        margin: 0 auto; 
+    }
+    .qualification-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s var(--ease-out-back); }
+    .qualification-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .qualification-summary { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; cursor: pointer; transition: background-color 0.3s var(--ease-out-smooth); }
+    .qualification-summary:hover { background: var(--surface-2); }
+    .qualification-summary div { flex: 1; }
+    .qualification-summary h3 { font-size: 1.25rem; color: var(--primary); margin: 0 0 0.25rem 0; }
+    .qualification-summary p { color: var(--text); font-weight: 600; margin: 0; }
+    .qualification-summary .date { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+    .qualification-summary .toggle-icon { font-size: 2rem; font-weight: 300; color: var(--text-muted); transition: transform 0.3s var(--ease-out-back); }
+    .qualification-details { display: none; padding: 0 2rem 2rem 2rem; border-top: 1px solid var(--border); }
+    .qualification-details.show { display: block; }
+    .qualification-summary.open .toggle-icon { transform: rotate(45deg); }
+    .qualification-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    .qualification-table th, .qualification-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .qualification-table tr:last-child td { border-bottom: none; }
+    .qualification-table th { color: var(--text-muted); font-weight: 600; }
+    .qualification-table td:last-child { text-align: right; font-weight: 600; color: var(--primary); }
+
+    /* --- Horizontal Scroll Timeline CSS --- */
+    .timeline-container {
+        position: relative;
+        width: 100%;
+        margin: 2rem auto 0;
+    }
+    .timeline-stack {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 1.5rem 0.5rem; /* Add padding for shadow/visuals */
+        /* Hide scrollbar */
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+    }
+    .timeline-stack::-webkit-scrollbar {
+        display: none; /* Chrome/Safari/Opera */
+    }
+    .timeline-card {
+        flex: 0 0 clamp(300px, 80vw, 380px); /* Card width: min 300, 80% of viewport, max 380 */
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s var(--ease-out-back);
+    }
+    .timeline-card:hover {
+        transform: translateY(-5px);
+    }
+    .timeline-card-content {
+        padding: 1.5rem;
+    }
+    .timeline-image {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid var(--border);
+    }
+    .timeline-image-placeholder {
+        width: 100%; aspect-ratio: 16/9; background: var(--surface-2); 
+        display:grid; place-items:center; color: var(--text-muted); font-size:0.9rem;
+        border-bottom: 1px solid var(--border);
+    }
+    .timeline-card-content h3 {
+        color: var(--primary);
+        font-size: 1.25rem;
+        margin: 0 0 0.5rem 0;
+        border: none; padding: 0;
+    }
+    .timeline-card-content .date {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        font-weight: bold;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+    .timeline-card-content p {
+        color: var(--text-muted);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+    .timeline-nav {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem; /* Space between stack and arrows */
+    }
+    .timeline-nav-arrow {
+        background: var(--surface-2);
+        color: var(--text-main);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        width: 44px; /* Larger arrows */
+        height: 44px;
+        cursor: pointer;
+        transition: all 0.3s var(--ease-out-back);
+        display: grid;
+        place-items: center;
+        opacity: 1; /* Start at full opacity */
+    }
+    .timeline-nav-arrow:hover:not(:disabled) {
+        background: var(--primary);
+        color: #fff;
+        transform: scale(1.15); /* More pronounced hover */
+        box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+    }
+    .timeline-nav-arrow svg { width: 20px; height: 20px; } /* Larger SVG */
+    /* --- END: Horizontal Scroll Timeline CSS --- */
+    
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s var(--ease-out-back); display: flex; flex-direction: column; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .project-card .thumb { aspect-ratio: 16/9; background: #2a2d3d; display: grid; place-items: center; font-weight: 700; color: var(--text-muted); background-size: cover; background-position: center; }
+    .project-card .p-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .project-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .project-card p { color: var(--text-muted); flex-grow: 1; }
+    .project-techs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tech-tag { background: rgba(59, 130, 246, 0.1); color: #93c5fd; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.8rem; font-weight: 600; }
+    .project-links { display: flex; gap: 1rem; margin-top: 1rem; }
+    .project-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; }
+    .project-links a:hover { color: var(--primary); }
+    #contact { text-align: center; }
+    #contact p { max-width: 60ch; margin: 0 auto 2rem; color: var(--text-muted); }
+    .btn { display: inline-block; background: var(--primary); color: #fff; font-weight: 600; padding: 0.8rem 2rem; border-radius: 50px; border: 2px solid var(--primary); transition: all 0.3s var(--ease-out-back); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+    .btn:hover { background: transparent; color: var(--primary); box-shadow: none; }
+    .footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--text-muted); }
+    
+    @media (max-width: 900px) { 
+        .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2rem; } 
+        .hero-image { grid-row: 1; margin: 0 auto 2rem; } 
+        .hero-content { text-align: center; } 
+        .social-links { justify-content: center; } 
+        .about-grid { grid-template-columns: 1fr; }
+        .timeline-container { max-width: 100%; } /* Allow full width */
+    }
+    @media (max-width: 768px) { 
+        .nav-links { gap: 1rem; justify-content: center; font-size: 0.9rem; } 
+        .education-card { flex-direction: column; } 
+        .education-logo { width: 48px; height: 48px; font-size: 1.25rem; } 
+        .timeline-nav-arrow { width: 36px; height: 36px; }
+        .timeline-nav-arrow svg { width: 16px; height: 16px; }
+    }
+
+    .reveal { 
+        opacity: 0; 
+        transform: translateY(20px); 
+        transition: opacity 0.6s var(--ease-out-back), transform 0.6s var(--ease-out-back); 
+    }
+    .reveal.show { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand">Sahan Lakstha</div>
+        <div class="nav-links">
+          <a href="#about">About</a><a href="#education">Education</a><a href="#qualifications">Qualifications</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </main>
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <h1>Hi, I'm <span class="highlight">Sahan Lakstha</span></h1>
+        <p class="hero-subtitle" id="typing-effect"></p>
+        <a href="#contact" class="btn">Get In Touch</a>
+        <div class="social-links">
+          <a href="https://github.com/yourusername" target="_blank" aria-label="github"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="https://linkedin.com/in/yourusername" target="_blank" aria-label="linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+        </div>
+      </div>
+      <div class="hero-image" style="background-image: url('https_placehold.co/280x280/1B1D28/94a3b8');"></div>
+    </section>
+    
+    <section id="about" class="container">
+      <h2 class="reveal">About Me</h2>
+      <div class="about-grid reveal">
+        <div class="about-bio">
+            <h3>About Me</h3>
+            <p>Hello! I'm a passionate and curious Management student from Sri Lanka.</p>
+        </div>
+        <div class="about-skills">
+            <h3>My Skillset</h3>
+            <div class="skills-list">
+                <span class="skill-chip">Web Developing</span>
+<span class="skill-chip">Document Typing</span>
+<span class="skill-chip">Data entering</span>
+<span class="skill-chip">Video Editing</span>
+<span class="skill-chip">Photo Editing</span>
+            </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="education" class="container">
+      <h2 class="reveal">My Education</h2>
+      <div class="education-grid reveal">
+        <div class="education-card reveal"><div class="education-logo" style="background-image: url('https://placehold.co/64x64/3f3f46/a1a1aa?text=Logo');"></div><div class="education-content"><h3>Higher Education</h3><div class="institution">University of Sri Jayawardenapura</div><div class="date">2025 - Present</div><p>Management</p></div></div><div class="education-card reveal"><div class="education-logo" style="background-image: url('https://placehold.co/64x64/3f3f46/a1a1aa?text=Logo');"></div><div class="education-content"><h3>Secondary Education</h3><div class="institution">Telijjawila Central College</div><div class="date">2016 - 2024</div><p>Studied grade 6 to 13 and completed G.C.E A/L's and O/L's.</p></div></div><div class="education-card reveal"><div class="education-logo" style="background-image: url('https://placehold.co/64x64/3f3f46/a1a1aa?text=🏢');"></div><div class="education-content"><h3>Primary Education</h3><div class="institution">Sulthanagoda Primary School, Matara</div><div class="date">2011 - 2015</div><p>Studied Grade 1 to 5 and Passed the Grade 5 scholarship Exam with 169 marks.</p></div></div>
+      </div>
+    </section>
+    
+    <section id="qualifications" class="container">
+      <h2 class="reveal">Qualifications</h2>
+      <div class="qualifications-grid reveal">
+        <div class="qualification-card reveal"><div class="qualification-summary "><div><h3>G.C.E. Advanced Level (A/L)</h3><p>3A's - Commerce Stream</p><p class="date">2024</p></div><span class="toggle-icon">+</span></div><div class="qualification-details"><table class="qualification-table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Accounting</td><td>A</td></tr><tr><td>Business Studies</td><td>A</td></tr><tr><td>Economics</td><td>A</td></tr><tr><td>General English</td><td>C</td></tr><tr><td>GIT</td><td>A</td></tr><tr><td>Common General Test</td><td>64</td></tr></tbody></table></div></div><div class="qualification-card reveal"><div class="qualification-summary "><div><h3>G.C.E Ordinary Level (O/L)</h3><p>Passed with 9A's</p><p class="date">2021</p></div><span class="toggle-icon">+</span></div><div class="qualification-details"><table class="qualification-table"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Maths</td><td>A</td></tr><tr><td>Science</td><td>A</td></tr><tr><td>English</td><td>A</td></tr><tr><td>Buddhism</td><td>A</td></tr><tr><td>History</td><td>A</td></tr><tr><td>Business & Accounting Studies</td><td>A</td></tr><tr><td>Sinhala Literally</td><td>A</td></tr><tr><td>ICT</td><td>A</td></tr></tbody></table></div></div><div class="qualification-card reveal"><div class="qualification-summary no-details"><div><h3>Diploma in English</h3><p>From IMS Campus</p><p class="date">2025 - Nov.</p></div></div></div><div class="qualification-card reveal"><div class="qualification-summary no-details"><div><h3>Certificate in It & English</h3><p>From IMS Campus</p><p class="date">2025 Aug.</p></div></div></div>
+      </div>
+    </section>
+    
+    <section id="journey" class="container">
+        <h2 class="reveal">My Journey</h2>
+        <div class="timeline-container reveal">
+            <div class="timeline-stack">
+                
+                    <div class="timeline-card" data-index="0">
+                        <img src="https://placehold.co/600x338/2a2d3d/e2e8f0?text=Journey+Event" alt="Started University" class="timeline-image">
+                        <div class="timeline-card-content">
+                             <span class="date">2025-12-01</span>
+                            <h3>Started University</h3>
+                            <p>Began my Management degree at University of Sri Jayawardenapura</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card" data-index="1">
+                        <div class="timeline-image-placeholder"><span>Journey Event</span></div>
+                        <div class="timeline-card-content">
+                             <span class="date">2024-05-01</span>
+                            <h3>Passed the A/L Exam</h3>
+                            <p>Passed the A/L Exam with 3A's in Commerce Stream and Achieved 74th place in Matara district.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card" data-index="2">
+                        <div class="timeline-image-placeholder"><span>Journey Event</span></div>
+                        <div class="timeline-card-content">
+                             <span class="date">2021-08-01</span>
+                            <h3>Passed the O/L Exam</h3>
+                            <p>Successfully Completed the O/L Exam with 9A's</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card" data-index="3">
+                        <div class="timeline-image-placeholder"><span>Journey Event</span></div>
+                        <div class="timeline-card-content">
+                             <span class="date">2016-01-01</span>
+                            <h3>Started Secondary Education</h3>
+                            <p>Started studies at Telijjawila Central College</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card" data-index="4">
+                        <div class="timeline-image-placeholder"><span>Journey Event</span></div>
+                        <div class="timeline-card-content">
+                             <span class="date">2015-08-01</span>
+                            <h3>Passed the Grade 5 Scholarship Exam</h3>
+                            <p>Successfully Passed the Grade 5 Scholarship Exam with 169 Marks.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card" data-index="5">
+                        <div class="timeline-image-placeholder"><span>Journey Event</span></div>
+                        <div class="timeline-card-content">
+                             <span class="date">2011-01-01</span>
+                            <h3>Started Primary Education</h3>
+                            <p>Started Primary Education at MR/Sulthanagoda Primary School.</p>
+                        </div>
+                    </div>
+            </div>
+            <div class="timeline-nav">
+                <button class="timeline-nav-arrow prev" aria-label="Previous event">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                 <button class="timeline-nav-arrow next" aria-label="Next event">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="projects" class="container">
+      <h2 class="reveal">Featured Projects</h2>
+      <div class="project-grid reveal"></div>
+    </section>
+    
+    <section id="contact" class="container">
+      <h2 class="reveal">Get In Touch</h2>
+      <p class="reveal">I'm currently looking for new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out!</p>
+      <a href="mailto:mhslaksitha@gmail.com" class="btn reveal">Say Hello</a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container"><p>&copy; 2025 Sahan Lakstha. Designed with care.</p></div>
+  </footer>
+  
+  <script id="portfolio-data" type="application/json">{
+  "name": "Sahan Lakstha",
+  "email": "mhslaksitha@gmail.com",
+  "photoUrl": "https_placehold.co/280x280/1B1D28/94a3b8",
+  "heroButtonText": "Get In Touch",
+  "aboutTitle": "About Me",
+  "educationTitle": "My Education",
+  "qualificationsTitle": "Qualifications",
+  "journeyTitle": "My Journey",
+  "projectsTitle": "Featured Projects",
+  "contactTitle": "Get In Touch",
+  "aboutText": "\u003cp\u003eHello! I'm a passionate and curious Management student from Sri Lanka.\u003c/p\u003e",
+  "skills": [
+    "Web Developing",
+    "Document Typing",
+    "Data entering",
+    "Video Editing",
+    "Photo Editing"
+  ],
+  "contactText": "I'm currently looking for new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out!",
+  "footerText": "Designed with care.",
+  "typingSubtitles": [
+    "A Student",
+    "A Creative Developer",
+    "A Lifelong Learner",
+    "A Problem Solver"
+  ],
+  "navLinks": [
+    {
+      "text": "About",
+      "url": "#about"
+    },
+    {
+      "text": "Education",
+      "url": "#education"
+    },
+    {
+      "text": "Qualifications",
+      "url": "#qualifications"
+    },
+    {
+      "text": "Journey",
+      "url": "#journey"
+    },
+    {
+      "text": "Projects",
+      "url": "#projects"
+    },
+    {
+      "text": "Contact",
+      "url": "#contact"
+    }
+  ],
+  "socials": [
+    {
+      "name": "github",
+      "url": "https://github.com/yourusername"
+    },
+    {
+      "name": "linkedin",
+      "url": "https://linkedin.com/in/yourusername"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Higher Education",
+      "institution": "University of Sri Jayawardenapura",
+      "logo": "https://placehold.co/64x64/3f3f46/a1a1aa?text=Logo",
+      "date": "2025 - Present",
+      "desc": "Management"
+    },
+    {
+      "degree": "Secondary Education",
+      "institution": "Telijjawila Central College",
+      "logo": "https://placehold.co/64x64/3f3f46/a1a1aa?text=Logo",
+      "date": "2016 - 2024",
+      "desc": "Studied grade 6 to 13 and completed G.C.E A/L's and O/L's."
+    },
+    {
+      "degree": "Primary Education",
+      "institution": "Sulthanagoda Primary School, Matara",
+      "logo": "https://placehold.co/64x64/3f3f46/a1a1aa?text=🏢",
+      "date": "2011 - 2015",
+      "desc": "Studied Grade 1 to 5 and Passed the Grade 5 scholarship Exam with 169 marks."
+    }
+  ],
+  "qualifications": [
+    {
+      "title": "G.C.E. Advanced Level (A/L)",
+      "summary": "3A's - Commerce Stream",
+      "date": "2024",
+      "details": [
+        {
+          "item": "Accounting",
+          "detail": "A"
+        },
+        {
+          "item": "Business Studies",
+          "detail": "A"
+        },
+        {
+          "item": "Economics",
+          "detail": "A"
+        },
+        {
+          "item": "General English",
+          "detail": "C"
+        },
+        {
+          "item": "GIT",
+          "detail": "A"
+        },
+        {
+          "item": "Common General Test",
+          "detail": "64"
+        }
+      ]
+    },
+    {
+      "title": "G.C.E Ordinary Level (O/L)",
+      "summary": "Passed with 9A's",
+      "date": "2021",
+      "details": [
+        {
+          "item": "Maths",
+          "detail": "A"
+        },
+        {
+          "item": "Science",
+          "detail": "A"
+        },
+        {
+          "item": "English",
+          "detail": "A"
+        },
+        {
+          "item": "Buddhism",
+          "detail": "A"
+        },
+        {
+          "item": "History",
+          "detail": "A"
+        },
+        {
+          "item": "Business \u0026 Accounting Studies",
+          "detail": "A"
+        },
+        {
+          "item": "Sinhala Literally",
+          "detail": "A"
+        },
+        {
+          "item": "ICT",
+          "detail": "A"
+        }
+      ]
+    },
+    {
+      "title": "Diploma in English",
+      "summary": "From IMS Campus",
+      "date": "2025 - Nov.",
+      "details": []
+    },
+    {
+      "title": "Certificate in It \u0026 English",
+      "summary": "From IMS Campus",
+      "date": "2025 Aug.",
+      "details": []
+    }
+  ],
+  "lifeEvents": [
+    {
+      "date": "2025-12-01",
+      "title": "Started University",
+      "desc": "Began my Management degree at University of Sri Jayawardenapura",
+      "img": "https://placehold.co/600x338/2a2d3d/e2e8f0?text=Journey+Event"
+    },
+    {
+      "date": "2024-05-01",
+      "title": "Passed the A/L Exam",
+      "desc": "Passed the A/L Exam with 3A's in Commerce Stream and Achieved 74th place in Matara district.",
+      "img": ""
+    },
+    {
+      "date": "2021-08-01",
+      "title": "Passed the O/L Exam",
+      "desc": "Successfully Completed the O/L Exam with 9A's",
+      "img": ""
+    },
+    {
+      "date": "2016-01-01",
+      "title": "Started Secondary Education",
+      "desc": "Started studies at Telijjawila Central College",
+      "img": ""
+    },
+    {
+      "date": "2015-08-01",
+      "title": "Passed the Grade 5 Scholarship Exam",
+      "desc": "Successfully Passed the Grade 5 Scholarship Exam with 169 Marks.",
+      "img": ""
+    },
+    {
+      "date": "2011-01-01",
+      "title": "Started Primary Education",
+      "desc": "Started Primary Education at MR/Sulthanagoda Primary School.",
+      "img": ""
+    }
+  ],
+  "projects": []
+}</script>
+  
+  <script>
+    const io = new IntersectionObserver(entries => { 
+        entries.forEach(entry => { 
+            if (entry.isIntersecting) { 
+                entry.target.classList.add('show'); 
+                io.unobserve(entry.target); 
+            } 
+        }); 
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    
+    const typingText=document.getElementById('typing-effect'),words=["A Student", "A Creative Developer", "A Lifelong Learner", "A Problem Solver"];let wordIndex=0,charIndex=0,isDeleting=!1;function type(){if(typingText){const t=words[wordIndex],e='<span class="typing-cursor" style="display:inline-block;width:3px;height:1.25rem;background-color:var(--primary);vertical-align:middle;animation:blink .7s infinite"></span>',i=isDeleting?t.substring(0,charIndex-1):t.substring(0,charIndex+1);typingText.innerHTML=i+e,isDeleting?charIndex--:charIndex++;let s=isDeleting?75:150;!isDeleting&&charIndex===t.length?(s=2e3,isDeleting=!0):isDeleting&&0===charIndex&&(isDeleting=!1,wordIndex=(wordIndex+1)%words.length,s=500),setTimeout(type,s)}}document.addEventListener('DOMContentLoaded',type);
+    
+    document.querySelectorAll('.qualification-summary').forEach(summary => {
+        summary.addEventListener('click', () => {
+            const details = summary.nextElementSibling;
+            if (details && details.classList.contains('qualification-details')) {
+                const isOpen = details.classList.toggle('show');
+                summary.classList.toggle('open', isOpen);
+            }
+        });
+    });
+
+    /* --- Horizontal Scroll Timeline Logic --- */
+    document.addEventListener('DOMContentLoaded', () => {
+        const timelineContainer = document.querySelector('.timeline-container');
+        if (!timelineContainer) return;
+
+        const stackContainer = timelineContainer.querySelector('.timeline-stack');
+        const cards = Array.from(stackContainer.querySelectorAll('.timeline-card'));
+        const prevArrow = timelineContainer.querySelector('.timeline-nav-arrow.prev');
+        const nextArrow = timelineContainer.querySelector('.timeline-nav-arrow.next');
+
+        if (!stackContainer || cards.length === 0 ) {
+            // Find the whole <section> and hide it
+            const journeySection = document.getElementById('journey');
+            if (journeySection) {
+                journeySection.style.display = 'none';
+            }
+            return;
+        }
+
+        let currentIndex = 0; // Start at the first card
+
+        const updateArrows = () => {
+            prevArrow.disabled = currentIndex === 0;
+            nextArrow.disabled = currentIndex === cards.length - 1;
+            
+            prevArrow.style.opacity = prevArrow.disabled ? '0.5' : '1';
+            nextArrow.style.opacity = nextArrow.disabled ? '0.5' : '1';
+            
+            prevArrow.style.cursor = prevArrow.disabled ? 'not-allowed' : 'pointer';
+            nextArrow.style.cursor = nextArrow.disabled ? 'not-allowed' : 'pointer';
+        };
+
+        const scrollToCard = (index) => {
+            if (index < 0) index = 0;
+            if (index >= cards.length) index = cards.length - 1;
+            
+            currentIndex = index;
+            const card = cards[currentIndex];
+            if (!card) return;
+
+            // Calculate position to center the card
+            const containerRect = stackContainer.getBoundingClientRect();
+            
+            // Calculate the target scrollLeft
+            const scrollLeftPos = card.offsetLeft 
+                                - (containerRect.width / 2) 
+                                + (card.offsetWidth / 2);
+
+            stackContainer.scrollTo({
+                left: scrollLeftPos,
+                behavior: 'smooth'
+            });
+
+            updateArrows();
+        };
+
+        prevArrow.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                scrollToCard(currentIndex - 1);
+            }
+        });
+
+        nextArrow.addEventListener('click', () => {
+            if (currentIndex < cards.length - 1) {
+                scrollToCard(currentIndex + 1);
+            }
+        });
+
+        // Initialize
+        scrollToCard(0); 
+        
+        // Update on resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                scrollToCard(currentIndex); // Recalculate position
+            }, 250);
+        });
+
+    });
+  </script>
+</body>
+</html>
